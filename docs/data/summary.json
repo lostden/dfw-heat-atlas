@@ -1,0 +1,40 @@
+{
+  "scenes": 45,
+  "candidates": 59,
+  "urban_cells": 48361,
+  "rural_cells": 23100,
+  "growth_cells": 3076,
+  "total_area_km2": 12150,
+  "area_gain_km2": 848.4141498869731,
+  "area_gain_pct": 14.931145644260525,
+  "urban_trend": {
+    "ols_C_per_year": -0.08677248976634368,
+    "sen_C_per_year": -0.07211364700831051,
+    "sen_lower_95": -0.4080318615456292,
+    "sen_upper_95": 0.4296410227317485
+  },
+  "growth_trend": {
+    "ols_C_per_year": 0.24884960501962625,
+    "sen_C_per_year": 0.29030689375927055,
+    "sen_lower_95": 0.04162535144138483,
+    "sen_upper_95": 0.6348462954484452
+  },
+  "primary": {
+    "test": "Main",
+    "dates": 45,
+    "years": 10,
+    "early_urban": 2.7449200232857556,
+    "late_urban": 2.5143273865492595,
+    "change_urban": -0.2305926367364961,
+    "early_growth": 1.3672918579131839,
+    "late_growth": 3.4809286035147875,
+    "change_growth": 2.1136367456016036
+  },
+  "matched_cells": 123594,
+  "matched_growth": 2989,
+  "nearby": {
+    "early": 1.2141973915034494,
+    "late": 3.122119057648304,
+    "change": 1.9079216661448546
+  }
+}

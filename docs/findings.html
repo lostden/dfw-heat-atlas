@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0a12">
+<title>Findings · Heat Atlas — Dallas–Fort Worth</title>
+<meta name="description" content="Compare annual summer surface temperatures in established urban and newly developed parts of Dallas–Fort Worth from 2017 to 2026.">
+<link rel="preload" href="assets/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="assets/sun.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="research.css">
+</head>
+<body class="research">
+
+<header></header>
+<main id="main">
+<article class="block findings" id="findings">
+ <div class="eyebrow">Dallas–Fort Worth · 2017–2026</div>
+ <h1>Where the heat gap widened</h1>
+ <p class="lead">On newly developed land, the summer surface temperature gap with rural areas grew by <strong data-abs="2.11364">2.1°C</strong> between 2017–19 and 2024–26. Established urban areas showed no consistent change.</p>
+
+ <section class="trendflex" aria-labelledby="chartTitle">
+  <div>
+   <h2 id="chartTitle">Surface temperature above rural land</h2>
+   <div class="series"><span><i class="new"></i>Newly developed</span><span><i class="est"></i>Established urban</span></div>
+   <div id="trend" role="group" aria-label="Choose a summer on the chart" aria-describedby="chartNote"></div>
+  </div>
+  <div class="focus">
+   <div class="focusHead">
+    <h3 id="focusYear">2026</h3>
+    <div class="yearSteps">
+     <button id="prevYear" aria-label="Previous summer"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="m11 4-5 5 5 5"/></svg></button>
+     <button id="nextYear" aria-label="Next summer"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="m7 4 5 5-5 5"/></svg></button>
+    </div>
+   </div>
+   <div id="focusStats" class="pairs" aria-live="polite" aria-atomic="true"></div>
+   <a id="showYear" class="borderpill" href="index.html?year=2026">View 2026 in 3D <span aria-hidden="true">→</span></a>
+  </div>
+ </section>
+ <p class="note" id="chartNote">Select a year to see the measurements from that summer. In <button class="inline" id="inspect23">2023</button>, both established urban and rural surfaces averaged about <span data-temp="50.1">50.1°C</span>. Even in a hot summer, the gap can be small.</p>
+
+ <section class="contrast" aria-label="How the groups changed">
+  <div>
+   <h2 class="eyebrow">Newly developed land</h2>
+   <div class="change" data-gap="2.11364">+2.1°C</div>
+   <p>The gap grew from <span data-abs="1.36729">1.4°C</span> to <span data-abs="3.48093">3.5°C</span> as these places went from mostly open to mostly built. Comparing them with nearby open land gave a similar increase of <span data-abs="1.90792">1.9°C</span>.</p>
+  </div>
+  <div>
+   <h2 class="eyebrow">Established urban land</h2>
+   <div class="change" data-gap="-0.23059">−0.2°C</div>
+   <p>The gap narrowed from <span data-abs="2.74492">2.7°C</span> to <span data-abs="2.51433">2.5°C</span>. Stricter cloud screening reversed the direction of this small change, so the evidence for cooling is weak.</p>
+  </div>
+ </section>
+ <p class="note">Each summer counts equally in these three-year averages. We calculated changes before rounding. Weather, vegetation and soil moisture also affect surface temperatures, so we can’t isolate the effect of construction.</p>
+ <a class="forward" href="index.html?layer=change">Map the change <span aria-hidden="true">→</span></a>
+
+ <section id="nearby" aria-labelledby="placeTitle">
+   <div class="eyebrow">Local comparisons</div>
+   <h2 id="placeTitle">Denton and DFW Airport moved in opposite directions</h2>
+   <p>Near <a href="index.html?place=Denton&amp;layer=change">Denton</a>, the temperature gap with rural land nearly doubled. Around <a href="index.html?place=DFW%20Airport&amp;layer=change">DFW Airport</a>, it narrowed. The airport area still ran hotter than Denton in both periods.</p>
+   <div class="spotLabels"><span>Within 3 km</span><span>2017–19</span><span>2024–26</span><span>Change</span></div>
+   <div id="localRows"></div>
+   <button id="showPlaces" class="inline" aria-expanded="false" aria-controls="localRows">Show all 20 places</button>
+   <p class="note">Each row averages the same squares within 3 km of a place marker in both periods. These circles can cross city limits. Select a row to inspect the map. The pin marks a single 300 m square.</p>
+ </section>
+ <section class="landstory" aria-labelledby="growthTitle">
+  <div>
+   <div class="eyebrow">Sentinel-2 · 2017–2025</div>
+   <h2 id="growthTitle">848 km² more built land</h2>
+   <p>Mapped built area grew by 14.9% across the study region. A separate USGS estimate of hard surfaces such as roofs and roads rose by 321 km². A neighborhood can count as built up even when it includes lawns and gardens.</p>
+   <p class="note">The land maps end in 2025. The temperature record extends through 2026.</p>
+   <a class="forward" href="index.html?layer=built">Explore built area <span aria-hidden="true">→</span></a>
+  </div>
+  <div id="growthBars" role="group" aria-label="Mapped built-up area by year in square kilometers"></div>
+ </section>
+</article>
+</main>
+<footer>
+ <a class="wordmark" href="index.html"><img src="assets/sun.svg" width="32" height="32" alt="">Heat Atlas</a>
+ <a class="forward" href="methods.html">Methods and data <span aria-hidden="true">→</span></a>
+</footer>
+<script src="shell.js"></script>
+<script src="data/annual.js"></script>
+<script src="research.js"></script>
+</body>
+</html>

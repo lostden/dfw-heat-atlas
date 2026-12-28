@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0a12">
+<title>Methods · Heat Atlas — Dallas–Fort Worth</title>
+<meta name="description" content="How we used Landsat and Sentinel-2 data to compare daytime surface heat across Dallas–Fort Worth. Download the report and study data.">
+<link rel="preload" href="assets/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="assets/sun.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="research.css">
+</head>
+<body class="research">
+
+<header></header>
+<main id="main">
+<article class="block" id="methods">
+ <div class="eyebrow">Methods &amp; downloads</div>
+ <h1>How we measured surface heat</h1>
+ <p class="lead">We compared 45 midday Landsat observations over ten summers across Dallas–Fort Worth. The satellites measured the temperature of surfaces such as roofs, roads and fields. Air temperatures can differ.</p>
+ <div class="files">
+  <a class="pill" href="data/DFW_decade.pdf" download>Research report <small>PDF</small></a>
+  <a class="borderpill" href="data/annual.csv" download>Annual data <small>CSV</small></a>
+  <a class="borderpill" href="data/scenes.csv" download>Scene data <small>CSV</small></a>
+ </div>
+
+ <details open id="map-guide">
+  <summary>How do I read the 3D map?</summary>
+  <p>Each column covers a 300 m square. Its height shows what fraction of the ground was covered by roofs, pavement and other hard surfaces. A square with 60% hard cover rises twice as high above the base as one with 30% cover. The columns do not show building heights.</p>
+  <p>Move the timeline to see the USGS estimates for 2017 through 2025. The animation connects annual maps. It cannot date construction within a year. On the 2026 heat map, the land record stops one year earlier, so the columns keep their 2025 heights. The overview, Story and comparison maps also use 2025 heights.</p>
+  <p><a href="index.html?layer=hard&amp;year=2017">Hard surfaces</a> uses the same USGS measure for both height and color. Watch growth follows a square just south of US 380 near Prosper. Built area uses Sentinel-2 for color, which also counts some lawns and other permeable land in developed neighborhoods.</p>
+  <p>The opening colors show the average difference between each square and rural land across at least five summers. A gap of <span data-gap="3">+3.0°C</span> means the surface was that much warmer than the rural average on the same dates. Choose a summer to see its readings. The map stores each temperature difference in steps of 0.2°C (0.36°F).</p>
+  <a href="index.html">Open the 3D map</a>
+ </details>
+ <details>
+  <summary>Which satellite readings did we use?</summary>
+  <p>We studied a 135 by 90 km area across central Dallas–Fort Worth. Landsat 8 and 9 captured 81 scenes from June through August over 2017–26 on path 027, row 037. Of the 61 scenes with at most 40% cloud cover, two from July 2022 lacked usable quality files. We processed 59 and kept the 45 with readings in at least 15% of every comparison group. Each summer contributed two to six dates.</p>
+  <p>We excluded missing data, clouds, shadows, snow and water, and rejected temperature uncertainty above 4 K. We also excluded readings within 1 km of clouds. Landsat records thermal data at 100 m and distributes them on a 30 m grid. At least 70 of the 100 pixels in a 300 m square had to pass these checks.</p>
+ </details>
+ <details>
+  <summary>What counts as urban, rural or newly developed?</summary>
+  <p>We used the 2017–25 Sentinel-2 land maps to define three fixed groups. Each square had less than 5% water in every year. Squares outside these groups still appear on the map.</p>
+  <ul>
+   <li><strong>Established urban</strong> included 48,361 squares with at least 80% built cover every year.</li>
+   <li><strong>Rural reference</strong> included 23,100 squares at least 30 km from both city centers. Each had at most 5% built cover every year and at least 80% trees, crops or rangeland on average.</li>
+   <li><strong>Newly developed</strong> included 3,076 squares where average built cover rose from at most 20% in 2017–18 to at least 70% in 2024–25. A separate USGS estimate of hard surfaces in these squares rose from 4% to 39% between 2017 and 2025.</li>
+  </ul>
+  <p>We used these groups for all ten summers, including 2026, when no new land map was available. This decade study uses different groups and a broader selection of scenes than the original five-date 2024 study. The two estimates for 2024 answer different questions.</p>
+  <div class="more"><a href="index.html?layer=groups">Map the land groups</a><a href="data/land.csv" download>Annual land estimates (CSV)</a></div>
+ </details>
+ <details>
+  <summary>How did we calculate the heat gap?</summary>
+  <p>On each date, we subtracted the rural mean surface temperature from each group’s mean. Every usable square within a group counted equally. We then averaged dates within each summer and summers within each three-year period.</p>
+  <p>Each annual map shows the average gap for the dates available at each square. The change map compares 2024–26 with 2017–19 and requires at least two summers per period. A map and a group average can therefore include slightly different samples.</p>
+  <p>For a separate local check, we matched each newly developed square with up to five of its closest neighbors that stayed at most 20% built with less than 5% water every year. At least three such neighbors within 3 km needed a reading on that date.</p>
+  <p>For the <a href="findings.html#nearby">place comparisons</a>, we used squares within 3 km of each place marker with readings in both periods. These circles can extend across city boundaries.</p>
+  <div class="more"><a href="data/local_check.csv" download>Nearby comparisons (CSV)</a><a href="data/places.csv" download>Place comparisons (CSV)</a></div>
+ </details>
+ <details>
+  <summary>How much do the results depend on our choices?</summary>
+  <p>Across seven comparisons, the gap for newly developed areas widened by <span data-abs="2.10572">2.1°C</span> to <span data-abs="2.32545">2.3°C</span>. For established areas the results ranged from <span data-gap="-0.23059">−0.2°C</span> to <span data-gap=".56142">+0.6°C</span>. These ranges show how the estimates changed when we varied cloud screening, data coverage and group definitions.</p>
+  <p>Weather, soil moisture, irrigation, land classification, uneven cloud cover and changes in satellite processing can all affect the results. Adjacent squares often share the same conditions. These observations alone cannot isolate the effect of construction or describe nighttime heat exposure.</p>
+  <div class="more"><a href="data/sensitivity.csv" download>All seven comparisons (CSV)</a><a href="data/summary.json" download>Study summary (JSON)</a></div>
+ </details>
+ <details id="credits"><summary>Sources and credits</summary>
+ <p><a href="https://doi.org/10.5066/P9OGBGM6">USGS Landsat 8–9 Collection 2 Level-2</a> via <a href="https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2">Microsoft Planetary Computer</a>. See the USGS <a href="https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-temperature">surface temperature guide</a> and <a href="https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands">quality flags</a>.</p>
+ <p><a href="https://docs.planet.com/data/public-data/other-datasets/impact-observatory-lulc-map/">10 m Annual Land Use Land Cover</a>, 2017–25. © Impact Observatory, Microsoft and Esri. Contains modified Copernicus Sentinel data. Aggregated and recolored under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p><p><a href="https://doi.org/10.5066/P94UXNTS">USGS Annual NLCD Collection 1.2</a> supplied impervious surface estimates. Roads are from the <a href="https://catalog.data.gov/dataset/tiger-line-shapefile-2024-state-texas-primary-and-secondary-roads">U.S. Census Bureau 2024 TIGER/Line Texas roads</a>. <a href="assets/OFL-Schibsted.txt">Schibsted Grotesk license</a>. Headings use <a href="https://github.com/google/fonts/tree/main/ofl/newsreader">Newsreader</a> by Production Type under the <a href="assets/OFL-Newsreader.txt">SIL Open Font License</a>.</p></details>
+</article>
+</main>
+<footer>
+ <a class="wordmark" href="index.html"><img src="assets/sun.svg" width="32" height="32" alt="">Heat Atlas</a>
+ <a class="forward" href="findings.html">Explore findings <span aria-hidden="true">→</span></a>
+</footer>
+<script src="shell.js"></script>
+</body>
+</html>

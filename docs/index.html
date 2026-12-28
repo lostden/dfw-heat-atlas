@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0a12">
+<title>Dallas–Fort Worth · Story &amp; 3D Map · Heat Atlas</title>
+<meta name="description" content="Explore summer surface heat and development across Dallas–Fort Worth in an interactive 3D map. Compare 2017–2026, fly to a city or inspect a 300 m cell.">
+<link rel="canonical" href="https://lostden.github.io/dfw-heat-atlas/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dallas–Fort Worth Heat Atlas">
+<meta property="og:description" content="Follow ten summers of surface heat and land development in a 3D satellite atlas. Compare 300 m squares across North Texas.">
+<meta property="og:url" content="https://lostden.github.io/dfw-heat-atlas/">
+<meta property="og:image" content="https://lostden.github.io/dfw-heat-atlas/assets/heat-atlas.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="3D map of Dallas and Fort Worth showing summer heat and the share of impervious surfaces.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="assets/sun.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="shell.css"><link rel="stylesheet" href="explore.css"><link rel="stylesheet" href="story.css">
+</head>
+<body class="map-page">
+<header></header>
+<main id="main">
+ <div class="horizon"></div>
+ <canvas id="world" tabindex="0" aria-label="Interactive map. Drag to orbit, shift-drag to pan, scroll to zoom. Use arrow keys to orbit, plus and minus to zoom, and Enter to inspect the center."></canvas>
+ <div id="mapTools">
+ <div class="veil"></div>
+ <div id="cities"></div>
+ <div id="marker" hidden></div>
+ <div id="hover" hidden></div>
+ <div id="heading">
+  <h1>Dallas–Fort Worth</h1>
+  <div class="mapModes">
+  <div class="layer-menu">
+   <button id="layerBtn" class="chip" aria-controls="layers" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span id="layerName">Surface heat</span><svg class="down" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg></button>
+   <div class="glass menu" id="layers" hidden>
+    <button data-layer="heat"><b>Surface heat</b><small>Midday gap with rural land</small></button>
+    <button data-layer="hard"><b>Hard surfaces</b><small>Roofs, pavement and other sealed land</small></button>
+    <button data-layer="built"><b>Built area</b><small>Developed share of each square</small></button>
+    <button data-layer="change"><b>Heat change</b><small>2024–26 compared with 2017–19</small></button>
+    <button data-layer="growth"><b>Built area change</b><small>2025 compared with 2017</small></button>
+    <button data-layer="groups"><b>Land groups</b><small>Places used in the study</small></button>
+   </div>
+  </div>
+  <button id="readStory" aria-controls="storyReader" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/></svg>Read story</button>
+  <button id="watchGrowth" title="Play 2017–2025 near US 380, southwest of Prosper" aria-label="Watch growth near US 380"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V16M8 20V12M13 20V8M18 20V4" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/></svg>Watch growth</button>
+  </div>
+ </div>
+ <div id="topTools">
+  <div id="placeBox">
+   <button id="fly" class="chip" aria-expanded="false" aria-controls="places"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg><span>Fly to a place</span></button>
+   <div class="glass" id="places" hidden>
+    <input type="search" id="search" placeholder="Search DFW" aria-label="Search places" autocomplete="off">
+    <div id="destinations"></div>
+   </div>
+  </div>
+  <button class="sq" id="settingsBtn" aria-expanded="false" aria-controls="settings" title="Map settings" aria-label="Map settings"><svg viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h5m4 0h9"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg></button>
+  <div id="settings" class="glass" hidden>
+    <div class="panelTitle">Map settings<button class="close" aria-label="Close settings">×</button></div>
+    <label for="height">Column height <output id="gain">100%</output></label>
+    <input type="range" id="height" min="0" max="200" value="100" step="5">
+    <p id="heightInfo">Taller columns mean a larger share of roofs and pavement.</p>
+    <label>Place names<input id="names" type="checkbox" checked></label>
+    <label>Roads<input id="roads" type="checkbox" checked></label>
+    <button id="help" class="textBtn">How to explore the map ↗</button><button class="textBtn" id="copyLink">Copy link to this view</button><input id="manualLink" readonly aria-label="View link" hidden>
+  </div>
+ </div>
+ <div id="toolRail">
+  <button class="sq" id="north" title="Face north" aria-label="Face north"><span id="needle"><b>N</b><svg viewBox="0 0 24 24"><path fill="#ff8551" stroke="none" d="M12 0 7 12h10z"/><path fill="#f7f5ee" stroke="none" d="m12 24 5-12H7z"/></svg></span></button>
+  <div class="zoomPair"><button id="plus" title="Zoom in" aria-label="Zoom in">+</button><button id="minus" title="Zoom out" aria-label="Zoom out">−</button></div>
+  <button id="pan" class="sq" aria-pressed="false" title="Pan instead of rotating" aria-label="Pan instead of rotating"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M8.5 5.5 12 2l3.5 3.5M8.5 18.5 12 22l3.5-3.5M5.5 8.5 2 12l3.5 3.5M18.5 8.5 22 12l-3.5 3.5"/></svg></button>
+  <button class="sq" id="flat" aria-label="Switch to 2D" title="Switch to 2D">2D</button>
+  <button class="sq" id="reset" title="Reset view" aria-label="Reset view"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 10v10h5v-6h4v6h5V10"/></svg></button>
+ </div>
+ <section id="detail" aria-label="Selected location" class="glass" hidden>
+   <button id="dismiss" class="close" aria-label="Close location">×</button>
+   <div id="cellID"></div><h2 id="cellTitle"></h2>
+   <div id="value" aria-live="polite"></div><div id="valueLabel"></div>
+   <div id="cellHeight"></div>
+   <button id="more" class="textBtn" aria-expanded="false">Show history</button>
+   <div id="history">
+    <div id="near" hidden></div><div id="sparkLabel"></div><div class="profile" id="spark"></div>
+    <div class="pairs" id="pairs"></div>
+    <p id="cellNote"></p>
+   </div>
+ </section>
+ <div id="key">
+   <button id="explanation" aria-label="How to read and control this map"><span id="keyName"></span><span class="info">i</span></button>
+   <div id="ramp"><i id="rampMark" hidden></i></div><div id="ticks"></div>
+   <div id="heightKey"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 15V11H6V15ZM10 15V6H14V15ZM18 15V1H22V15Z" fill="currentColor"/></svg><span id="heightYear"></span></div>
+ </div>
+ <div id="scale"><span id="coordinates"></span><span id="distance"></span></div>
+ <div id="hints"><span id="dragHint">Drag to rotate</span><span>Scroll to zoom</span><span>Click to inspect</span></div>
+ <div id="dock">
+   <button id="play" aria-label="Play years" title="Play years"><svg viewBox="0 0 20 20"><path d="M5 2.9a.8.8 0 0 1 1.2-.7l11 7.1a.84.84 0 0 1 0 1.4l-11 7.1A.8.8 0 0 1 5 17Z"/></svg></button>
+   <button id="allYears" aria-pressed="true" title="Average across the decade">All years</button>
+   <div id="hardTotal" hidden></div>
+   <div id="axis">
+    <div id="track"><div id="progress"></div><div id="points"></div></div>
+    <input id="year" type="range" min="2017" max="2026" step="1" value="2017" aria-label="Selected summer">
+    <div id="summerBtns"></div>
+   </div>
+   <div id="compare" hidden></div>
+ </div>
+ <dialog id="guide" class="glass">
+   <div class="panelTitle">Reading the map<button class="close" aria-label="Close guide">×</button></div>
+   <p id="layerInfo"></p>
+   <p id="columnInfo"></p>
+   <p>Watch growth follows a stretch of US 380 southwest of Prosper. Its colors and heights both track the share covered by roofs, pavement and other hard surfaces. Built area also includes yards and other permeable ground.</p>
+   <p>Blue marks water. Gray marks missing readings on heat maps. Each square is 300 m across. Place names mark approximate centers.</p>
+   <h3>Explore in 3D</h3>
+   <p>Drag to rotate and tilt. Scroll or pinch to zoom. To move across the map, use two fingers, hold Shift while dragging, or choose the four arrows. Tap a place or a column to see its history.</p>
+   <p>With the map focused, use the arrow keys to orbit, Shift + arrows to pan, + and − to zoom, Enter to inspect the center and Home to reset.</p>
+   <a class="textBtn" href="methods.html">Methods and data ↗</a>
+ </dialog>
+ </div>
+ <div id="storyReader" tabindex="-1" role="region" aria-label="Guided story" hidden>
+  <section class="film" id="tourFilm" aria-label="Ten summers in Dallas–Fort Worth">
+    <div class="stage">
+      <div id="pins" role="group" aria-label="Open a place in the 3D map"></div>
+      <div class="shade"></div>
+      <button id="backToMap" type="button" class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg>Back to map</button>
+      <div class="chapters" aria-live="polite" aria-atomic="true">
+        <div class="chapter" id="start">
+          <div class="eyebrow">Dallas–Fort Worth · 2017–2026</div>
+          <h1>Ten summers<br>in DFW</h1>
+          <p>Start at DFW Airport and look north toward Frisco. How did the summer heat change as more land filled in?</p>
+          <a class="pill" href="index.html" data-explore="heat">Explore the 3D map</a>
+        </div>
+        <div class="chapter" id="growth-story" hidden>
+          <div class="eyebrow">Urban growth · 2017–2025</div>
+          <h2>848 km²<br>more built land</h2>
+          <p>Built-up land grew by 15% across the study area. Bright patches show where development covered the most ground in 2025.</p>
+          <a class="pill" href="index.html?layer=built&amp;year=2025" data-explore="built">Explore built land</a>
+        </div>
+        <div class="chapter" id="heat-story" hidden>
+          <div class="eyebrow">2017–19 versus 2024–26</div>
+          <h2><span data-gap="2.11364">+2.1°C</span> on newly<br>built land</h2>
+          <p>Newly developed areas, shown in gold, went from <span data-abs="1.36729">1.4°C</span> to <span data-abs="3.48093">3.5°C</span> warmer than rural land. Established urban areas showed no clear trend.</p>
+          <div class="chapterActions"><a class="pill" href="index.html?layer=change" data-explore="change">Explore heat change</a><a href="findings.html">See the findings <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </div>
+      <div class="stage-bottom">
+        <div class="steps">
+          <div class="markers" role="group" aria-label="Story chapters">
+            <button aria-label="Chapter 1, ten summers" aria-current="step" aria-controls="start">01</button>
+            <button aria-label="Chapter 2, urban growth" aria-controls="growth-story">02</button>
+            <button aria-label="Chapter 3, the widening gap" aria-controls="heat-story">03</button>
+          </div>
+          <button id="advance"><span id="prompt">Scroll to explore</span>
+            <svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><path d="M9 1v15m-6-6 6 6 6-6"/></svg>
+          </button>
+        </div>
+        <div class="key3">
+          <div id="relief-label">Mean heat gap · 2017–26</div>
+          <div class="stripe"></div>
+          <div class="extremes"><span id="lo"></span><span id="hi"></span></div>
+          <button id="explain" aria-expanded="false" aria-controls="key-note">Read the 3D map <b aria-hidden="true">i</b></button>
+        </div>
+        <div id="key-note" hidden>
+          Each column covers a 300 m square. Taller columns show more pavement, roofs and other hard surfaces in 2025. Blue marks water.
+          <span id="scene-note"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+ </div>
+</main>
+<script src="shell.js"></script><script src="data/atlas.js"></script><script src="data.js"></script>
+<script src="relief.js"></script><script src="story-relief.js"></script>
+<script src="story.js"></script><script src="app.js"></script>
+</body>
+</html>

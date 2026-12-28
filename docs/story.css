@@ -1,0 +1,123 @@
+.story .film{height:300dvh}
+.story .stage{height:100dvh}
+.story .chapter p{max-width:22.5em}
+.story #pins a{position:relative;padding:.45em 0;pointer-events:auto;transition:color .2s}
+.story #pins a:hover,.story #pins a:focus-visible{color:#ffd398;text-decoration:underline;text-underline-offset:3px}
+.story .stage-bottom{bottom:max(4dvh,env(safe-area-inset-bottom))}
+.story .steps{pointer-events:auto}
+.story .markers{display:flex;gap:9px}
+.story .markers button{
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+  gap:8px;min-height:44px;width:clamp(46px,4.5vw,85px);font:500 .88rem var(--mono);
+  color:#d0c9d6;text-shadow:0 1px 5px #000;
+}
+.story .markers button::after{
+  content:"";width:100%;height:2px;background:#ffffff47;transition:background .22s;
+}
+.story .markers button[aria-current],.story .markers button:hover{color:var(--accent)}
+.story .markers button[aria-current]::after,.story .markers button:hover::after{background:var(--bright)}
+.story #advance{display:flex;align-items:center;gap:10px;min-height:36px;font-weight:580;font-size:.9rem}
+.story #advance svg{stroke:var(--bright);stroke-width:1.8;fill:none;transition:transform .24s}
+.story #advance:hover{color:var(--accent)}
+.story #advance.restart svg{transform:rotate(180deg)}
+.story #explain{min-height:30px;margin-top:3px}
+.story #explain:hover,.story #explain[aria-expanded=true]{color:#fff}
+.story #key-note{max-height:calc(100dvh - 225px);overflow:auto}
+@media (max-width:740px){
+  .story .chapter{top:max(calc(var(--hdr) + 24px),13dvh);max-width:90%}
+  .story .chapter p{max-width:22em}
+  .story .chapter .eyebrow{margin-bottom:.8rem}
+  .story .chapter h2{font-size:clamp(2.3rem,min(11.5vw,7svh),4.7rem)}
+  .story .stage-bottom{align-items:end}
+  .story .markers{gap:6px}
+  .story .markers button{width:clamp(32px,10.2vw,44px);font-size:.81rem}
+  .story #advance{font-size:.79rem;gap:5px}
+  .story #advance svg{width:13px}
+}
+@media (max-width:360px){
+  .story .stage-bottom .key3{width:151px;font-size:.755rem}
+  .story .extremes{font-size:.74rem}
+  .story #advance{font-size:.75rem;gap:3px}
+}
+@media (max-height:690px){
+  .story .chapter{top:calc(var(--hdr) + 15px)}
+  .story .chapter .eyebrow{margin-bottom:9px;font-size:.74rem}
+  .story .chapter p{margin:12px 0;line-height:1.37;font-size:.94rem}
+  .story .chapter .pill{font-size:.86rem;padding:10px 17px}
+  .story .stage-bottom{bottom:max(12px,env(safe-area-inset-bottom));justify-content:space-between}
+}
+@media (max-height:690px) and (orientation:portrait){
+  .story h1{font-size:min(13vw,8dvh)}
+  .story .chapter h2{font-size:min(11.3vw,7dvh)}
+}
+@media (max-height:600px) and (orientation:landscape){
+  .story .chapter{max-width:53%;top:calc(var(--hdr) + 11px)}
+  .story .chapter h2,.story h1{font-size:min(6.5vw,9.1dvh)}
+  .story .chapter p{font-size:.85rem;margin:8px 0}
+  .story .chapter .eyebrow{display:none}
+  .story .chapter .pill{padding:8px 15px;font-size:.84rem}
+  .story .steps{display:flex;align-items:center;gap:15px}
+  .story .markers button{width:34px}
+  .story #advance{font-size:.79rem}
+  .story #pins span{font-size:12px}
+}
+@media (max-height:350px) and (orientation:landscape){
+  .story #advance{display:none}
+  .story .chapter p{font-size:.8rem}
+  .story .stage-bottom{bottom:4px}
+}
+
+/* One canvas, two sets of controls. The reader owns vertical scrolling,
+   while the explorer owns wheel zoom and dragging. */
+#storyReader{position:absolute;inset:0;z-index:5;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;outline:none}
+#storyReader::-webkit-scrollbar{display:none}
+#storyReader .film{height:300%}
+#storyReader .stage{height:calc(100% / 3);background:transparent}
+body.story #world{pointer-events:none}
+body.story .horizon{background:radial-gradient(ellipse 71% 55% at 64% 62%,#67293499,#201326aa 56%,transparent 80%),linear-gradient(#090810,#13101e 55%,#0a0910)}
+#backToMap{position:absolute;top:calc(var(--hdr) + 14px);right:var(--gutter);z-index:4;gap:8px;background:#0c0a14c9}
+#backToMap:hover{background:#30263c}
+#backToMap svg{width:17px;height:17px}
+#readStory{display:inline-flex;align-items:center;gap:8px;font-size:.91rem;letter-spacing:-.01em;font-weight:620;min-height:42px;color:#fff8ef;text-shadow:0 1px 5px #060410,0 0 14px #090813}
+#readStory svg{width:19px;height:19px;flex:none;color:#ff9a63;filter:drop-shadow(0 1px 3px #0a0910)}
+#readStory:hover{color:var(--accent)}
+#storyReader .chapterActions{display:flex;align-items:center;gap:14px 24px;flex-wrap:wrap}
+#storyReader .chapterActions>a:not(.pill){font-size:.95rem;font-weight:630;white-space:nowrap;text-shadow:0 2px 5px #090810}
+#storyReader .chapterActions>a:hover:not(.pill){color:var(--accent)}
+@media(max-width:900px){
+ #readStory{font-size:.83rem;gap:6px}
+ #readStory svg{width:17px;height:17px}
+}
+@media(max-width:810px) and (min-width:671px){
+ #heading .mapModes{gap:12px}
+ #heading .mapModes .chip{padding:0 11px;gap:6px;font-size:.83rem}
+ #topTools #fly{width:42px;padding:0}
+ #topTools #fly span{display:none}
+}
+@media(max-width:740px){
+ #backToMap{right:var(--pad);top:calc(var(--hdr) + 7px);font-size:.78rem;height:34px;gap:6px;padding:0 11px}
+ #storyReader .chapter{top:max(calc(var(--hdr) + 55px),15dvh)}
+ #storyReader .chapterActions{gap:12px 16px}
+ #storyReader .chapterActions>a:not(.pill){font-size:.83rem}
+ #storyReader .chapterActions .pill{padding:11px 15px;font-size:.86rem}
+}
+@media(max-width:670px){
+ #heading .mapModes #readStory,#heading .mapModes #watchGrowth{position:fixed;top:calc(var(--hdr) + var(--offset) + 86px);left:var(--gutter);height:40px;min-height:40px}
+ #heading .mapModes #watchGrowth{left:calc(var(--gutter) + 120px)}
+ #heading:has(#layers:not([hidden])) #readStory{visibility:hidden}
+ .inspecting #heading .mapModes #readStory{top:calc(var(--hdr) + var(--offset) + 46px)}
+ .inspecting #heading .mapModes #watchGrowth{display:none}
+}
+@media(max-height:590px){
+ #heading .mapModes #readStory{position:static;min-height:34px}
+ #storyReader .chapter{top:calc(var(--hdr) + 12px)}
+ #backToMap{top:calc(var(--hdr) + 6px);font-size:.78rem;height:32px}
+ #storyReader .chapterActions{gap:8px 12px}
+ #storyReader .chapterActions .pill{font-size:.78rem;padding:7px 10px}
+ #storyReader .chapterActions>a:not(.pill){font-size:.77rem}
+}
+@media(max-width:480px) and (max-height:590px){
+ #heading .mapModes #readStory{position:fixed;top:calc(var(--hdr) + var(--offset) + 36px);left:var(--gutter)}
+ #storyReader .chapter{top:calc(var(--hdr) + 39px)}
+ #storyReader .chapter p{font-size:.87rem;margin:9px 0}
+}
